@@ -1,19 +1,12 @@
 <!-- Header -->
 <div align="center">
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│  Intel Celeron N4020 · 2 cores · 2 threads · 8 GB RAM · ~4 years old   │
-│  CPU-only inference · No GPU · No cloud · No excuses                   │
-└─────────────────────────────────────────────────────────────┘
-```
-
 # Anshu Gondi
 
-**Full-stack engineer with systems depth.**  
-React to Rust — all the way down.
+**Systems & AI Infrastructure Engineer**  
+Rust · C / C++ · Zig · Local-First Runtimes & Native Pipelines
 
-`B.Tech · 1st year · India` · Open to internships in full-stack, backend, and systems roles
+`B.Tech (AI & ML) · India` · Open to internships & systems engineering work
 
 [![Email](https://img.shields.io/badge/agondi982@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:agondi982@gmail.com)
 [![YouTube](https://img.shields.io/badge/@ag__youtube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@ag_youtube)
@@ -24,9 +17,9 @@ React to Rust — all the way down.
 
 ## // about
 
-I ship **complete products** — frontend, backend, database, deployment, and native acceleration in Rust & C++ where benchmarks justify it. Most developers work in one layer. I build across all of them and care deeply about how they connect and perform under real constraints.
+I build high-performance, local-first software and native runtime systems in **Rust**, **C**, **C++**, and **Zig**—eliminating cloud latency, recurring infrastructure bloat, and unnecessary runtime overhead.
 
-**What makes this unusual:** Everything I build is benchmarked and optimized on a dual-core Celeron N4020 with 8 GB RAM — CPU-only. That constraint isn't a footnote. It's load-bearing. It forces honest engineering decisions at every level and makes every performance number mean something real.
+My work spans full multi-crate backends, native C/C++/Zig FFI libraries, local inference/vision/OCR/DSP pipelines, and lightweight compiled interfaces (**Slint UI**).
 
 ---
 
@@ -34,111 +27,62 @@ I ship **complete products** — frontend, backend, database, deployment, and na
 
 | Principle | Practice |
 |-----------|----------|
-| **End-to-end ownership** | React / React Native → FastAPI / Axum → PostgreSQL / Redis / MinIO → Docker + GCP |
-| **Performance under constraint** | Profile first. Rust + C++ via FFI for hot paths. Python only where it adds productivity without cost. |
-| **Deterministic financial logic** | Rust/C++ owns all numbers and calculations. LLMs handle intent only — never raw data. |
-| **Controlled ML boundaries** | ML outputs validated before touching core data. No black-box mutations. |
+| **Local-first by default** | Run inference, OCR, and vector indexing locally without cloud API dependencies or runtime bloat. |
+| **Deterministic boundaries** | Keep financial math, validation, and state transitions explicit in Rust/C++/Zig rather than letting models mutate raw data. |
+| **Native FFI where earned** | Use Rust (`Axum`, `Candle`, `USearch`) with `C/C++` and `Zig` via C-ABI/FFI for hot paths, DSP, and integrity checks. |
+| **Measured & verifiable** | Profile bottlenecks, test edge cases and invariants directly, and back claims with real numbers. |
 
 ---
 
-## // projects
+## // core projects
+
+### 💸 Kinetib
+> **Local-first personal finance & financial literacy platform** · `Active Development`
+
+Multi-crate Rust workspace (`Axum`, `Candle`, `USearch`) paired with a native `C++17`/Rust OCR engine and compiled **Slint UI** frontend, running local Qwen/embedding inference and document parsing in roughly **100–120 MB** idle RAM with full desktop and web backend support and zero cloud API requirements.
+
+**Stack:** `Rust` `Axum` `Candle` `USearch` `C++17` `Slint UI`
+
+---
 
 ### 🏫 CampusVision
-> **Full-stack attendance platform with three-layer anti-fraud verification** · `In Development`
+> **Full-stack attendance & verification backend with native vision/scheduling** · `In Development`
 
-**Problem:** Manual attendance is trivially gamed — proxies, printed photos, screen replays are all common. Existing hardware-based solutions are expensive. Most software solutions have one layer of defense, which means one layer to defeat.
+Asynchronous Rust (`Axum`) API paired with a native `C++` FFI vision and scheduling core, `HNSW` indexing, and `ONNX Runtime` pipelines (`YuNet`, `ArcFace`, `Emotion-8-FerPlus`), verified at **1,000,000-record** scale (**14.96s** student upload processing, **18.86s** timetable conflict resolution).
 
-**Solution:** End-to-end system with a three-stage verification pipeline that must fully pass before attendance is marked:
-
-```
-Stage 1 → Face recognition
-          YuNet detection + SFace embeddings
-          matched against a Rust-accelerated HNSW index
-
-Stage 2 → Liveness check via emotion
-          Emotion-8-FerPlus model detects static photos
-          and screen replays (flat/neutral affect signature)
-
-Stage 3 → CCTV cross-verification
-          Cross-checks identity against school CCTV
-          to confirm physical presence in the building
-```
-
-**Architecture:** React Native mobile + React web dashboard → Rust (Axum) ingestion & orchestration API → C++ performance-critical components via FFI → Rust-accelerated HNSW index → MinIO storage. No GPU required.
-
-**Benchmarks** *(Celeron N4020 · 2 cores · 2 threads · 8 GB RAM · CPU-only)*
-
-| Operation | Time | vs baseline |
-|-----------|------|-------------|
-| Embedding inference | **< 12 ms** | ~3× faster |
-| HNSW search (1k faces) | **< 18 ms** | ~2.8× faster |
-
-**Stack:**
-`React Native` `React` `Axum (Rust)` `C++ (FFI)` `SFace` `HNSW` `ONNX Runtime` `MinIO` `Docker`
+**Stack:** `Rust` `Axum` `C++ (FFI)` `ONNX Runtime` `HNSW` `PostgreSQL` `Redis` `MinIO`
 
 ---
 
-### 💰 FinTally
-> **Full-stack finance platform — React frontend, FastAPI + Rust extensions (stable) / Pure Rust (dev)** · `Stable + Active Dev`
+### 🎙️ Avoicia & 🔐 Zakanto
+> **Offline voice/DSP runtime & native binary integrity module** · `Active Development`
 
-**Problem:** Personal finance tools are either opaque (AI that auto-decides things for you) or shallow. You shouldn't have to trust a black box with your numbers.
+* **Avoicia:** Zero-allocation `C23` DSP, vector quantization, and lock-free SPSC ring-buffer core paired with Rust worker threads and `sherpa-onnx` streaming ASR.
+* **Zakanto:** Native `Zig` (`v0.2.0`) C-ABI licensing and binary integrity module built around `BLAKE3` keyed derivation and constant-time checks.
 
-**Solution:** Clean separation between deterministic calculations and intelligent intent parsing.
-
-```
-Stable version:
-  React dashboard
-  → FastAPI backend + Rust extensions (PyO3) for high-performance aggregation
-  → Local llama.cpp for natural-language queries
-    (LLM produces validated intent objects only — never touches raw numbers)
-
-Dev version (Pure Rust):
-  Candle for ML components
-  → C++ FFI for the hottest numerical and aggregation paths
-  → Maximum performance and control on constrained hardware
-  → Fully local — no cloud or GPU dependency
-```
-
-**Benchmarks** *(Celeron N4020 · 2 cores · 2 threads · 8 GB RAM · CPU-only)*
-
-| Operation | Python | Rust / Rust+C++ | Gain |
-|-----------|--------|-----------------|------|
-| Aggregation (10k transactions) | 1.2 s | **0.04 s** | **30×** |
-| Monthly summary | 0.8 s | **0.025 s** | **32×** |
-
-**Stack:**
-
-- **Stable:** `React` `FastAPI` `Rust (PyO3)` `llama.cpp` `PostgreSQL` `Docker`
-- **Dev:** `Rust` `Candle` `C++ (FFI)` `Axum` `Tokio`
+**Stack:** `C23` `Zig` `Rust` `BLAKE3` `sherpa-onnx` `Slint UI`
 
 ---
 
-## // experiments
+## // earlier builds & experiments
 
-**📈 Revenue-AI** — Financial forecasting testbed comparing time-series models under strict CPU-only constraints.
+* **FinTally** — Earlier iteration of the local finance architecture (`React` / `FastAPI` + `Rust` / `C++` FFI), which evolved into **Kinetib**.
+* **Revenue-AI** — Time-series forecasting and data analysis workspace (`Python`, `Django`, `PyTorch`, `XGBoost`, `TypeScript`).
+* **TaskFlow-NgNode** — Task management and scheduling web app (`Angular`, `Node.js`, `Express`, `FastAPI`, `MongoDB`).
 
-**📂 Taskflow-Ngnode** — AI-assisted task management with explicit boundaries between deterministic rules and ML-assisted scoring.
+> *Legacy hardware note:* Early benchmarks on a dual-core Intel Celeron N4020 (8 GB RAM, CPU-only) predated my primary dev machine upgrade on July 17, 2026 (Intel Core i5-14450HX, 24 GB RAM, NVIDIA RTX 4050 6 GB VRAM).
 
 ---
 
 ## // stack
 
+```text
+Languages      Rust · C (C23) · C++ (C++17/23) · Zig · Python · TypeScript
+Systems & FFI  C-ABI / FFI · SIMD · Lock-Free Ring Buffers · BLAKE3 · Slint UI
+AI, Vision &   Candle · ONNX Runtime · llama.cpp · sherpa-onnx · USearch / HNSW · OpenCV
+Backend & Data Axum · PostgreSQL · Redis · MinIO · Docker · Linux
 ```
-Languages      Rust · C++ · Python · TypeScript · JavaScript · SQL
-
-Frontend       React · React Native · Angular · TypeScript
-
-Backend        FastAPI · Axum · Actix Web · Node.js
-
-Native/Perf    PyO3 · C++ FFI · Candle · ONNX Runtime · HNSW · opencv-rs
-
-Data/Infra     PostgreSQL · Redis · MinIO · Docker · GCP · Linux
-```
-
----
 
 <div align="center">
-
-*build under constraints. measure honestly. refactor intentionally.*
-
+build local-first. verify invariants. ship cleanly.
 </div>
